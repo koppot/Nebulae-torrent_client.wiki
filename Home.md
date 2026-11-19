@@ -27,6 +27,7 @@ Welcome to **Nebulae**, a private-community torrent client built around your tra
 - [Installation](Installation)
 - [First Launch & Enrollment](First-Launch)
 - [The Main Window](Main-Window)
+- [Nebulae Server (Docker): run the engine on a NAS or server](Nebulae-Server-Docker)
 
 ### Daily use
 - [Adding Torrents](Adding-Torrents)
@@ -55,7 +56,7 @@ Welcome to **Nebulae**, a private-community torrent client built around your tra
 - [Settings — BitTorrent](Settings-BitTorrent)
 - [Settings — RSS](Settings-RSS)
 - [Settings — Web UI](Settings-WebUI)
-- [Settings — Server (rTorrent)](Settings-Server)
+- [Settings — Server](Settings-Server)
 - [Settings — Media](Settings-Media)
 - [Settings — Advanced](Settings-Advanced)
 

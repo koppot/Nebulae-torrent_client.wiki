@@ -41,7 +41,7 @@ For each file you can:
 
 - **Check/uncheck** — skip or download that file.
 - **Play** (film icon) — open the file in the built-in media player (visible on media files).
-- **Rename** — rename the file on disk (supported on Transmission engine; greyed out on rTorrent server).
+- **Rename** — rename the file on disk (supported on Transmission engine; not available when connected to a Nebulae Server).
 
 Folders can also be collapsed/expanded and renamed in the same way.
 

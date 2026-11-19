@@ -1,39 +1,30 @@
 # Settings — Server
 
-The **Server** tab (labeled **rTorrent Server** in the sidebar) connects the Nebulae desktop app to a headless `nebulae-server` instance running alongside rTorrent on a remote machine — such as an Unraid box, TrueNAS, or a Docker container.
-
-![Settings Server tab](screenshots/settings-server.png)
+The **Server** tab connects the Nebulae desktop app to a **Nebulae Server**: the Docker image `ghcr.io/koppot/nebulae-server` (Transmission plus the Nebulae bridge) running on a NAS, home server or seedbox. See [Nebulae Server (Docker)](Nebulae-Server-Docker) for installation and the [full guide](https://github.com/koppot/Nebulae-torrent_client/blob/main/docs/nebulae-server.md).
 
 ---
 
-## rTorrent Server (Nebulae Server Bridge)
+## Nebulae Server (Transmission)
 
 | Setting | Description |
 |---|---|
-| **Drive torrents on a Nebulae Server (rtorrent) instead of locally** | Switches the engine from the local embedded Transmission daemon to the remote rTorrent bridge. The change applies the next time Nebulae restarts. |
-| **Server address** | Full URL of the `nebulae-server` bridge, including port (e.g., `http://tower.local:9174`). |
-| **API token** | The `NEBULAE_SERVER_TOKEN` shared secret configured on the server side. Stored securely. |
+| **Connect to a Nebulae Server (Transmission)** | Adds a **Server** tab next to **Manager**. The Manager tab keeps showing this computer's own torrents. No restart is needed. |
+| **Server address** | Full URL of the bridge, including port (for example `http://tower.local:9174`). `https://` works behind a reverse proxy. |
+| **API token** | The server's `NEBULAE_TOKEN`. Stored in the app's backend and never exposed to the interface. |
 
-### Test Connection
+### Test connection
 
-Click **Test connection** to verify the server address and token are reachable. A green "Connected" message confirms a successful handshake; a red message describes the failure.
-
-> [!IMPORTANT]
-> The engine choice takes effect **only after Nebulae restarts**. Apply your settings and restart the application to switch engines.
+Click **Test connection**. A green "Connected" message confirms the handshake; a red message describes the failure (connection refused, timeout, authentication failed).
 
 > [!NOTE]
-> The server bridge currently serves plain HTTP on your LAN. Use a trusted private network or put a TLS-terminating reverse proxy (e.g., nginx) in front for external access.
+> The bridge serves plain HTTP. Use a trusted LAN or VPN/tailnet, or put a TLS-terminating reverse proxy in front for external access. Never expose the API port to the internet unprotected.
 
-### Feature Limitations in Remote Mode
+### Behavior and limitations in Server mode
 
-Some features are unavailable when Nebulae is connected to a remote rTorrent server:
-
-- Per-file download priority
-- Torrent rename
-- Category management
-- Super-Seeding toggle
-
-These options will indicate their unavailability in the UI when remote mode is active.
+- The server downloads, seeds and stores; this computer does not.
+- Add Torrent from the Server tab: leave the destination blank for the server default, or type a path **inside the container** (such as `/data/downloads/movies`).
+- Not available for server torrents: rename (torrent, file, folder), exporting the `.torrent`, super-seeding, and playing or opening server files (there is no path mapping between server and desktop).
+- ADC one-click deliveries follow the priority list under **BitTorrent → ADC One-Click Client Routing** (Local Nebulae Engine / Remote server).
 
 ---
 
