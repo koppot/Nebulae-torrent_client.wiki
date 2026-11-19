@@ -10,7 +10,7 @@ Right-clicking any row in the transfer list opens the context menu. All actions 
 |---|---|
 | **Resume** | Start or resume the torrent |
 | **Pause** | Pause the torrent (keeps it in the list; no data is lost) |
-| **Rename…** | Rename the torrent's root folder on disk. Only available on the embedded Transmission engine; not available when connected to a Nebulae Server. |
+| **Rename…** | Rename the torrent's root folder on disk. Only available on local Nebulae Core; not available when connected to a Nebulae Server. |
 | **Move to Folder…** | Opens a folder picker to move the torrent's data to a new location |
 | **Force Recheck** | Verifies the integrity of all downloaded pieces against the torrent hash and repairs any corrupt data |
 | **Reannounce** | Sends an immediate announce to all trackers for this torrent |

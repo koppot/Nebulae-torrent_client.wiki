@@ -1,6 +1,6 @@
 # Installation
 
-Nebulae is distributed as a self-contained native application. It embeds the Transmission engine, VLC media library, and Tailscale — no separate installation of those tools is required.
+Nebulae is distributed as a self-contained native application. Nebulae desktop packages include Nebulae Core and Nebulae Cinema. You do not need to install Transmission or VLC separately.
 
 ---
 

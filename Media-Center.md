@@ -24,7 +24,7 @@ Each release appears as a card with a poster thumbnail (when available), the rel
 
 ## Playing a disc
 
-Click any **disc pill** on a release card to launch playback. The embedded VLC engine opens the disc in Nebulae's own player window.
+Click any **disc pill** on a release card to launch playback. Nebulae Cinema opens the disc in Nebulae's own player window.
 
 - For **DVD** releases: the DVD navigation menu launches automatically (dvdnav).
 - For **Blu-ray** releases: the Blu-ray title menu launches (libbluray).

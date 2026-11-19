@@ -41,7 +41,7 @@ The **BitTorrent** tab controls all protocol-level behavior: swarm modes, engine
 Controls the User-Agent and Peer-ID prefix that Nebulae's embedded engine presents to trackers and other peers. Changes take effect after the next engine restart.
 
 > [!NOTE]
-> Runtime identity overrides require a patched Transmission build. If the stock bundled daemon is active, a warning banner appears and the profile choice is saved but cannot be applied until a patched engine is installed.
+> Runtime identity overrides require a patched engine build. If the stock bundled daemon is active, a warning banner appears and the profile choice is saved but cannot be applied until a patched engine is installed.
 
 ### Profiles
 

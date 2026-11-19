@@ -1,12 +1,12 @@
 # Nebulae Server (Docker)
 
-Run Nebulae's torrent engine on a NAS, home server or seedbox and control it from the desktop app's **Server** tab.
+Nebulae Server is a complete headless deployment powered by Nebulae Core, Nebulae's bundled torrent engine. The Docker image includes the required server components; no separate torrent-engine installation is needed. Control it from the Nebulae desktop app's **Server** tab.
 
 > **Full guide:** [docs/nebulae-server.md](https://github.com/koppot/Nebulae-torrent_client/blob/main/docs/nebulae-server.md) is the single authoritative document (architecture, Compose, every platform, security, trackers, troubleshooting). This page is a summary.
 
 ## How it fits together
 
-- The **container** runs Transmission 4.1.3 plus the Nebulae bridge (REST API on port 9174, bearer-token protected). It **downloads, seeds and stores** everything on the server's disks.
+- Inside the container, **Nebulae Core** handles downloads and seeding. **Nebulae Server** provides the authenticated API on port 9174 (bearer-token protected) used by the desktop client. Both components are included and started automatically.
 - The **desktop app** is a remote control. **Manager** tab = this computer's own torrents; **Server** tab = the server's torrents. Closing the app does not stop the server.
 - In Server mode renaming, `.torrent` export, super-seeding and playback of server files are not available, and there is no path mapping: server paths are paths inside the container.
 - "Activation" just means enabling and filling in *Settings → Server*; there is no license or account.
@@ -29,7 +29,7 @@ Docker Compose, host folders with `PUID`/`PGID`, update/backup/rollback and remo
 ## Connect the desktop app (Windows, macOS, Linux)
 
 1. **Settings → Server**.
-2. Tick **Connect to a Nebulae Server (Transmission)**.
+2. Tick **Connect to a Nebulae Server (Transmission)** (the UI setting label in Settings → Server).
 3. Address `http://<server-ip>:9174`, API token = your `NEBULAE_TOKEN`.
 4. **Test connection**. A **Server** tab appears next to **Manager**; no restart.
 
@@ -37,7 +37,7 @@ See [Settings — Server](Settings-Server) for the settings reference.
 
 ## Safety in one paragraph
 
-Keep port 9174 on your LAN or a VPN/tailnet, or put a TLS reverse proxy in front. Never publish port 9174 unprotected or Transmission's 9091. Forward only 51413 TCP+UDP. Private-tracker passkeys inside `.torrent` files are stored in the server's config volume: protect it and its backups, and do not run the same private torrent on desktop and server at once.
+Keep port 9174 on your LAN or a VPN/tailnet, or put a TLS reverse proxy in front. Never publish port 9174 unprotected, and never expose port 9091 (internal engine RPC—container loopback only; do not expose). Forward only 51413 TCP+UDP. Private-tracker passkeys inside `.torrent` files are stored in the server's config volume: protect it and its backups, and do not run the same private torrent on desktop and server at once.
 
 ## Platforms
 

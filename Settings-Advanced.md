@@ -22,7 +22,7 @@ Restricts outgoing and incoming connections to a specific network adapter.
 
 ## Engine Tuning & Disk Cache
 
-These settings directly affect the embedded Transmission daemon. Racing Mode (BitTorrent tab) overrides the disk cache to 256 MiB when enabled.
+These settings directly affect the bundled Nebulae Core engine. Racing Mode (BitTorrent tab) overrides the disk cache to 256 MiB when enabled.
 
 | Setting | Description |
 |---|---|

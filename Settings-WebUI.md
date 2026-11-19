@@ -35,7 +35,7 @@ The **Web UI** tab enables a built-in web interface that lets you manage torrent
 | **Bypass authentication for clients on localhost** | Allows connections from `127.0.0.1` (the same machine) to skip the login prompt. Convenient when using the web UI only locally. |
 
 > [!NOTE]
-> The web interface communicates with the same Transmission engine that Nebulae itself uses. Changes made through the web UI are reflected in the Nebulae desktop app immediately.
+> The web interface communicates with the same Nebulae Core engine that Nebulae itself uses. Changes made through the web UI are reflected in the Nebulae desktop app immediately.
 
 ---
 

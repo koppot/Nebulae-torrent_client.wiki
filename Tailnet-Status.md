@@ -8,7 +8,7 @@ Nebulae embeds Tailscale and connects this machine to a private encrypted mesh n
 
 1. On first launch Nebulae enrolls the machine as a Tailnet node and assigns it a private IP in the `100.64.x.x` range.
 2. A local SOCKS5 proxy starts on `127.0.0.1:1055`.
-3. The Transmission engine routes tracker and ADC API traffic through that SOCKS proxy.
+3. The Nebulae Core engine routes tracker and ADC API traffic through that SOCKS proxy.
 4. Traffic traverses the WireGuard-encrypted Tailnet to the ADC peer, rather than your regular internet connection.
 
 ---

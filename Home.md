@@ -11,13 +11,17 @@ Welcome to **Nebulae**, a private-community torrent client built around your tra
 
 | Area | What you get |
 |---|---|
-| **Torrent engine** | Embedded Transmission daemon; no separate install needed |
+| **Torrent engine** | Built-in Nebulae Core torrent engine; no separate install needed |
 | **Tracker integration** | Asian DVD Club passkey link, ratio display, seed-time progress |
 | **Private mesh VPN** | Built-in Tailscale enrollment; SOCKS proxy to ADC over the private route |
-| **Media Center** | Optical cinema gallery; DVD and Blu-ray menu playback via VLC |
+| **Media Center** | Optical cinema gallery; DVD and Blu-ray menu playback via Nebulae Cinema |
 | **Kill Switch** | Blocks all torrent traffic if VPN drops |
 | **Compact Mini-Bar** | Thin overlay for monitoring transfers without the full window |
 | **Torrent Creator** | Creates `.torrent` files with configurable piece size and private flag |
+
+Nebulae desktop packages include Nebulae Core and Nebulae Cinema. You do not need to install Transmission or VLC separately.
+
+The Nebulae Server Docker image includes its torrent engine and required server components. No separate torrent-engine installation is needed.
 
 ---
 

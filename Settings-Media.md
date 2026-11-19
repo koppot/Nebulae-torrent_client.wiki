@@ -1,6 +1,6 @@
 # Settings — Media
 
-The **Media** tab shows the status of Nebulae's embedded optical-disc cinema engine — which media player is detected, what disc formats it supports, and whether BD-J Java menus are available.
+The **Media** tab shows the status of Nebulae Cinema — Nebulae's integrated optical-disc cinema system — which playback runtime is detected, what disc formats it supports, and whether BD-J Java menus are available.
 
 ![Settings Media tab](screenshots/settings-media.png)
 
@@ -8,7 +8,7 @@ The **Media** tab shows the status of Nebulae's embedded optical-disc cinema eng
 
 ## Optical Disc Cinema & Media Player
 
-Playback runs inside Nebulae using VLC's embedded engine. It supports:
+Playback runs inside Nebulae using Nebulae Cinema, the integrated media and disc playback system. It supports:
 
 - DVD menus (`VIDEO_TS` folder, `.iso` image)
 - Blu-ray menus (`BDMV` folder, `.iso` image)
@@ -18,7 +18,7 @@ Video renders in Nebulae's own player window with its own transport controls.
 
 ### Re-probe Player
 
-Click **Re-probe Player** to force Nebulae to re-scan for a compatible VLC installation. This is useful after installing VLC while Nebulae is already running.
+Click **Re-probe Player** to force Nebulae to re-scan for a compatible player runtime.
 
 ---
 
@@ -26,12 +26,12 @@ Click **Re-probe Player** to force Nebulae to re-scan for a compatible VLC insta
 
 | Indicator | Description |
 |---|---|
-| **Detected Disc Player** (badge) | `Embedded (In-App)` — VLC was found and is linked. `VLC Not Found` — no compatible VLC binary detected. |
-| **Player Name** | The exact product name of the detected player (e.g., `VLC media player`). |
-| **Binary Location** | The absolute path to the VLC binary on disk. |
+| **Detected Disc Player** (badge) | `Embedded (In-App)` — Nebulae Cinema is active. `VLC Not Found` — fallback badge if external player discovery is used. |
+| **Player Name** | The product name of the detected playback system (e.g., bundled runtime or external player). |
+| **Binary Location** | The absolute path to the player runtime or binary on disk. |
 
 > [!TIP]
-> If **VLC Not Found** appears, install [VLC media player](https://www.videolan.org/vlc/) from the official site and click **Re-probe Player**. On macOS, place VLC in `/Applications`. On Windows, use the standard installer.
+> Nebulae desktop packages include Nebulae Cinema; you do not need to install VLC separately. If an external player is configured, verify its install location and click **Re-probe Player**.
 
 ---
 
@@ -39,8 +39,8 @@ Click **Re-probe Player** to force Nebulae to re-scan for a compatible VLC insta
 
 | Capability | Description |
 |---|---|
-| **DVD Menus (dvdnav)** | `SUPPORTED` — VLC was compiled with `dvdnav` and can render interactive DVD main and chapter menus. `UNAVAILABLE` — disc titles can still play but menus are not available. |
-| **Blu-ray Menus (libbluray)** | `SUPPORTED` — VLC was compiled with `libbluray` and can render BDMV title/playlist navigation. `UNAVAILABLE` — titles may still play using fallback playlist mode. |
+| **DVD Menus (dvdnav)** | `SUPPORTED` — Runtime includes `dvdnav` and renders interactive DVD main and chapter menus. `UNAVAILABLE` — disc titles can still play but menus are not available. |
+| **Blu-ray Menus (libbluray)** | `SUPPORTED` — Runtime includes `libbluray` and renders BDMV title/playlist navigation. `UNAVAILABLE` — titles may still play using fallback playlist mode. |
 
 ---
 
